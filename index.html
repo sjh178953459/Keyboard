@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="description" content="KINETIC K-01 SIGNATURE 75 — 一块为声音、触感与节奏而生的机械键盘。">
+  <title>KINETIC® K-01 — Feel Every Key</title>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d0d0c'/%3E%3Cpath d='M29 24h12v22l20-22h15L54 49l24 27H62L41 51v25H29z' fill='%23d8ff3e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <noscript>
+    <style>
+      .loader, .cursor, .cursor-ring, .page-veil, .menu-overlay { display: none !important; }
+      .reveal, .reveal-split > span, .reveal-load { opacity: 1 !important; transform: none !important; }
+      .title-line__inner { transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor__label"></span>
+  </div>
+
+  <!-- ── BOOT SEQUENCE ───────────────────────────────────── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__corner loader__corner--tl">KINETIC®</div>
+    <div class="loader__corner loader__corner--tr">K-01 / SIGNATURE 75</div>
+    <div class="loader__body">
+      <div class="loader__meta"><span>BOOT SEQUENCE</span><span>SHANGHAI / CN</span></div>
+      <div class="loader__count"><span id="loaderCount">00</span><em>%</em></div>
+      <div class="loader__track"><i id="loaderBar"></i></div>
+      <div class="loader__status"><span>CALIBRATING TACTILE RESPONSE</span><span class="loader__dots">•••</span></div>
+    </div>
+    <div class="loader__corner loader__corner--bl">SOUND / TOUCH / REPEAT</div>
+    <div class="loader__corner loader__corner--br">EST. 2026</div>
+  </div>
+
+  <!-- ── PAGE TRANSITION VEIL ────────────────────────────── -->
+  <div class="page-veil" id="pageVeil" aria-hidden="true">
+    <div class="veil__panel"></div>
+    <div class="veil__panel"></div>
+    <div class="veil__panel"></div>
+    <div class="veil__panel"></div>
+    <div class="veil__word"><span id="veilWord">KINETIC</span><em>K-01</em></div>
+  </div>
+
+  <!-- ── FIXED UI ────────────────────────────────────────── -->
+  <div class="scroll-rail" aria-hidden="true">
+    <span id="scrollPercent">00</span>
+    <div class="scroll-rail__track"><i id="scrollFill"></i></div>
+    <span>SCROLL</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" data-nav="FEEL" aria-label="KINETIC 首页">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28"><path d="M5 3h6v9l8-9h7l-9.5 11L26 25h-7.5L11 15v10H5z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__word">KINETIC<sup>®</sup></span>
+    </a>
+
+    <nav class="nav__links" aria-label="主要导航">
+      <a href="#object" data-nav="OBJECT"><span>01</span>OBJECT</a>
+      <a href="#features" data-nav="FEATURES"><span>02</span>FEATURES</a>
+      <a href="#build" data-nav="BUILD"><span>03</span>BUILD</a>
+      <a href="#specs" data-nav="SPECS"><span>04</span>SPECS</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="声音开关 / SOUND" data-cursor="TOGGLE">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__label">SOUND ON</span>
+      </button>
+      <a class="nav__reserve magnetic" href="#finale" data-nav="RESERVE" data-cursor="RESERVE">
+        <span>预订 K-01</span><span class="nav__price">¥2,899</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuOverlay">
+        <span></span><span></span><span class="sr-only">打开菜单</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-overlay__top">
+      <span class="mono">MENU / K-01</span>
+      <button class="menu-close" id="menuClose" type="button">CLOSE <span>×</span></button>
+    </div>
+    <nav class="menu-overlay__links" aria-label="移动端导航">
+      <a href="#object" data-nav="OBJECT"><small>01</small>OBJECT</a>
+      <a href="#features" data-nav="FEATURES"><small>02</small>FEATURES</a>
+      <a href="#build" data-nav="BUILD"><small>03</small>BUILD</a>
+      <a href="#specs" data-nav="SPECS"><small>04</small>SPECS</a>
+      <a href="#finale" data-nav="RESERVE"><small>05</small>RESERVE</a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span>SOUND / TOUCH / REPEAT</span>
+      <span>SHANGHAI — CN</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ── HERO ──────────────────────────────────────────── -->
+    <section class="hero" id="top">
+      <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+      <div class="hero__ghost" aria-hidden="true">K-01</div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="hero__tape" aria-hidden="true">
+        <span>SOUND IS A DIMENSION</span><i>✦</i><span>SOUND IS A DIMENSION</span><i>✦</i>
+      </div>
+
+      <div class="hero__copy">
+        <div class="kicker hero__kicker reveal-load">
+          <span class="kicker__dot"></span>
+          <span>SIGNATURE SERIES / 2026</span>
+          <span class="kicker__line"></span>
+          <span>LIMITED TO 1,000</span>
+        </div>
+
+        <h1 class="hero__title" aria-label="Feel every key">
+          <span class="title-line"><span class="title-line__inner">FEEL</span></span>
+          <span class="title-line title-line--serif"><span class="title-line__inner"><em>every</em></span></span>
+          <span class="title-line title-line--last"><span class="title-line__inner">KEY<span class="title-dot">.</span></span>
+            <span class="title-note">/ kē / <i>n.</i> 触感 · 回声 · 节奏</span>
+          </span>
+        </h1>
+
+        <div class="hero__intro reveal-load">
+          <p>一块会回应你的机械键盘。6063 铝合金、Gasket 悬浮结构、8000Hz 回报率——为长时间写作与深夜游戏而生。</p>
+          <div class="hero__actions">
+            <a class="btn btn--acid magnetic" href="#build" data-nav="BUILD" data-cursor="BUILD">
+              <span>配置你的 K-01</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <button class="btn btn--ghost" type="button" id="playSound" data-cursor="LISTEN">
+              <span class="play-icon" aria-hidden="true"><i></i></span>
+              <span>听一下声音</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__stats reveal-load">
+          <div><strong>75%</strong><span>LAYOUT</span></div>
+          <div><strong>8K</strong><span>POLLING</span></div>
+          <div><strong>1.6<small>kg</small></strong><span>WEIGHT</span></div>
+        </div>
+      </div>
+
+      <div class="hero__object" id="heroObject">
+        <div class="orbit">
+          <svg class="orbit__svg" viewBox="0 0 140 140" aria-hidden="true">
+            <defs><path id="orbitPath" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+            <text><textPath href="#orbitPath">SOUND • TOUCH • REPEAT • SOUND • TOUCH • REPEAT • </textPath></text>
+          </svg>
+          <span class="orbit__star">✳</span>
+        </div>
+
+        <div class="float-key float-key--one" aria-hidden="true"><span>↵</span><small>ENTER</small></div>
+        <div class="float-key float-key--two" aria-hidden="true"><span>K</span><small>01</small></div>
+        <div class="float-key float-key--three" aria-hidden="true"><span>✦</span><small>LIMITED</small></div>
+
+        <div class="sticker sticker--limited" aria-hidden="true">
+          <span>LIMITED<br>RUN</span><strong>01<br><i>/1000</i></strong>
+        </div>
+
+        <div class="keyboard-stage" data-tilt data-explode-stage data-cursor="PRESS">
+          <div class="kb-glow" aria-hidden="true"></div>
+          <div class="keyboard-shadow" aria-hidden="true"></div>
+          <div class="keyboard-shell" id="heroShell">
+            <div class="keyboard" data-keyboard="hero" aria-label="K-01 机械键盘，悬停拆解，点击试听"></div>
+          </div>
+          <button class="explode-toggle" data-explode-toggle type="button" aria-pressed="false">
+            <span class="explode-toggle__ic" aria-hidden="true">+</span>
+            <span class="explode-toggle__text">EXPLODE / 拆解</span>
+          </button>
+          <div class="exploded-stack" aria-hidden="true">
+            <div class="exploded-stack__head"><span>STACK / 06</span><span>HOVER</span></div>
+            <span class="exploded-stack__layer exploded-stack__layer--cap" style="--i:0"><i></i><b>01</b>PBT KEYCAP</span>
+            <span class="exploded-stack__layer exploded-stack__layer--switch" style="--i:1"><i></i><b>02</b>SWITCH</span>
+            <span class="exploded-stack__layer exploded-stack__layer--plate" style="--i:2"><i></i><b>03</b>FR4 PLATE</span>
+            <span class="exploded-stack__layer exploded-stack__layer--foam" style="--i:3"><i></i><b>04</b>PORON FOAM</span>
+            <span class="exploded-stack__layer exploded-stack__layer--pcb" style="--i:4"><i></i><b>05</b>PCB</span>
+            <span class="exploded-stack__layer exploded-stack__layer--case" style="--i:5"><i></i><b>06</b>ALU CASE</span>
+          </div>
+          <div class="exploded-legend" aria-hidden="true">
+            <div class="exploded-legend__head">
+              <span>EXPLODED VIEW / 01</span>
+              <span>HOVER TO INSPECT</span>
+            </div>
+            <div class="exploded-legend__items">
+              <span><i>01</i>PBT KEYCAP</span>
+              <span><i>02</i>SWITCH</span>
+              <span><i>03</i>FR4 PLATE</span>
+              <span><i>04</i>PORON FOAM</span>
+              <span><i>05</i>PCB</span>
+              <span><i>06</i>ALU CASE</span>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <span>FIG. 001 — K-01</span>
+            <span>HOVER TO EXPLODE / 悬停拆解</span>
+          </div>
+        </div>
+
+        <div class="coordinate" aria-hidden="true">31.2304° N<br>121.4737° E</div>
+      </div>
+
+      <div class="hero__foot">
+        <span class="mono">01 — 06</span>
+        <a class="scroll-cue" href="#object" data-nav="OBJECT">
+          <span>SCROLL TO EXPLORE</span>
+          <i aria-hidden="true"></i>
+        </a>
+        <span class="mono">DESIGNED IN SHANGHAI</span>
+      </div>
+    </section>
+
+    <!-- ── TICKER ────────────────────────────────────────── -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>GASKET MOUNT</span><i>✺</i><span>8K POLLING</span><i>✺</i><span>CNC 6063</span><i>✺</i><span>HOT-SWAP</span><i>✺</i><span>SOUND SIGNATURE</span><i>✺</i><span>PBT DYE-SUB</span><i>✺</i>
+        <span>GASKET MOUNT</span><i>✺</i><span>8K POLLING</span><i>✺</i><span>CNC 6063</span><i>✺</i><span>HOT-SWAP</span><i>✺</i><span>SOUND SIGNATURE</span><i>✺</i><span>PBT DYE-SUB</span><i>✺</i>
+      </div>
+    </div>
+
+    <!-- ── MANIFESTO ─────────────────────────────────────── -->
+    <section class="manifesto section" id="object">
+      <div class="section-label reveal">
+        <span>01 / THE OBJECT</span>
+        <span>K-01 — SIGNATURE 75</span>
+      </div>
+      <span class="section-ghost section-ghost--right" aria-hidden="true">01</span>
+
+      <div class="manifesto__heading">
+        <h2 class="display reveal-split">
+          <span>NOT A TOOL.</span>
+          <span class="serif-line"><em>An instrument.</em><i class="heading-star" aria-hidden="true">✳</i></span>
+        </h2>
+        <p class="manifesto__aside reveal">“我们花了 18 个月，只为让一次按下值得被听见。”</p>
+      </div>
+
+      <div class="manifesto__grid">
+        <div class="manifesto__copy reveal">
+          <p class="lead">K-01 把每一次按下，变成一个有重量、有回响的动作。</p>
+          <p>从 CNC 切削的铝坯，到手工调校的卫星轴，每一个细节都在回答同一个问题：如果键盘不只是工具，它会是什么？</p>
+          <a class="text-link" href="#features" data-nav="FEATURES" data-cursor="READ">阅读设计手记 <span>↗</span></a>
+
+          <div class="micro-specs">
+            <div><span>MATERIAL</span><strong>6063 ALU</strong></div>
+            <div><span>FINISH</span><strong>BEAD BLAST</strong></div>
+            <div><span>TUNING</span><strong>18 MONTHS</strong></div>
+          </div>
+        </div>
+
+        <figure class="macro-card reveal" data-tilt data-cursor="ZOOM">
+          <div class="macro-card__frame">
+            <span class="corner-mark corner-mark--tl"></span>
+            <span class="corner-mark corner-mark--tr"></span>
+            <span class="corner-mark corner-mark--bl"></span>
+            <span class="corner-mark corner-mark--br"></span>
+            <div class="macro-switch">
+              <span class="macro-switch__glow"></span>
+              <span class="macro-switch__top">
+                <i class="stem stem--v"></i><i class="stem stem--h"></i>
+                <span class="stem-center"></span>
+              </span>
+              <span class="macro-switch__ring"></span>
+              <span class="macro-switch__base"></span>
+            </div>
+            <span class="measure measure--x">42.0 mm</span>
+            <span class="measure measure--y">TACTILE / 55g</span>
+            <span class="frame-index">DETAIL / 001</span>
+          </div>
+          <span class="macro-sticker" aria-hidden="true"><span>HAND<br>TUNED</span><i>18M</i></span>
+          <span class="macro-tape" aria-hidden="true">SOUND / OBJECT 001</span>
+          <figcaption>
+            <span>KINETIC X SWITCH — CUSTOM TACTILE</span>
+            <span>MACRO 1:1</span>
+          </figcaption>
+        </figure>
+
+        <aside class="manifesto__side reveal">
+          <div class="rotator" aria-hidden="true">
+            <span>FEEL</span><span>THE</span><span>PRESS</span>
+          </div>
+          <p>声音不是附加项。<br>它是产品的一半。</p>
+          <span class="mono">FIG. 001—003</span>
+        </aside>
+      </div>
+
+      <div class="object-marquee" aria-hidden="true">
+        <div class="object-marquee__track"><span>WEIGHT</span><i>—</i><span>RESONANCE</span><i>—</i><span>CONTROL</span><i>—</i><span>WEIGHT</span><i>—</i><span>RESONANCE</span><i>—</i><span>CONTROL</span><i>—</i></div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ──────────────────────────────────────── -->
+    <section class="features section" id="features">
+      <div class="section-label reveal">
+        <span>02 / ENGINEERING</span>
+        <span>FORM FOLLOWS FEELING</span>
+      </div>
+      <span class="section-ghost section-ghost--right section-ghost--light" aria-hidden="true">02</span>
+      <span class="tape-note tape-note--features" aria-hidden="true"><i>✺</i> 42dB / THE SOUND OF FOCUS</span>
+
+      <div class="features__head">
+        <h2 class="display reveal-split">
+          <span>BUILT TO</span>
+          <span class="serif-line"><em>disappear.</em></span>
+        </h2>
+        <p class="reveal">所有复杂都藏在里面。你只会感觉到：稳定、安静、恰到好处。</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento__card bento__card--gasket tilt-card reveal" data-cursor="FEEL">
+          <div class="card-head"><span>01 / STRUCTURE</span><span>↗</span></div>
+          <div class="gasket-visual" aria-hidden="true">
+            <span class="gasket-layer gasket-layer--1"></span>
+            <span class="gasket-layer gasket-layer--2"></span>
+            <span class="gasket-layer gasket-layer--3"></span>
+            <span class="gasket-layer gasket-layer--4"></span>
+            <span class="gasket-tag gasket-tag--a">PC PLATE / 1.5</span>
+            <span class="gasket-tag gasket-tag--b">PORON / 3.5</span>
+            <span class="gasket-tag gasket-tag--c">FLEX / 1.2</span>
+            <span class="gasket-caption">7-LAYER DAMPER</span>
+          </div>
+          <div class="card-copy">
+            <h3>GASKET<br><em>FLOATING</em></h3>
+            <p>七层消音与柔性悬浮结构，让触底变成一次柔软的停顿，而不是生硬的撞击。</p>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--polling tilt-card reveal" data-cursor="8K">
+          <div class="card-head"><span>02 / SPEED</span><span>↗</span></div>
+          <div class="big-number"><span data-count="8000">0</span><small>Hz</small></div>
+          <div class="polling-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="card-copy">
+            <h3>0.125<small>ms</small></h3>
+            <p>8000Hz 回报率。比一次眨眼更快的响应，连招不会输在设备上。</p>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--alu tilt-card reveal" data-cursor="TOUCH">
+          <div class="card-head"><span>03 / MATERIAL</span><span>↗</span></div>
+          <div class="alu-disc" aria-hidden="true"><span>6063</span><i></i></div>
+          <div class="card-copy">
+            <h3>CNC<br><em>ALUMINIUM.</em></h3>
+            <p>整块铝坯切削，喷砂阳极。1.6kg 的稳定感，从指尖传到桌面。</p>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--sound tilt-card reveal" data-cursor="LISTEN">
+          <div class="card-head"><span>04 / SIGNATURE</span><span>↗</span></div>
+          <div class="sound-visual" aria-hidden="true">
+            <canvas id="waveCanvas" width="900" height="220"></canvas>
+            <span class="sound-visual__label">REC / 00:42</span>
+            <span class="sound-visual__axis">20Hz</span><span class="sound-visual__axis sound-visual__axis--right">20kHz</span>
+          </div>
+          <div class="card-copy card-copy--row">
+            <h3>THOCK,<br><em>NOT CLACK.</em></h3>
+            <p>重新设计的底壳腔体与轴下垫，制造一种低频、干净、让人上瘾的回声。</p>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--pbt tilt-card reveal" data-cursor="KEYCAP">
+          <div class="card-head"><span>05 / KEYCAPS</span><span>↗</span></div>
+          <div class="cap-stack" aria-hidden="true">
+            <span class="cap-stack__cap cap-stack__cap--a">K</span>
+            <span class="cap-stack__cap cap-stack__cap--b">01</span>
+            <span class="cap-stack__cap cap-stack__cap--c">✳</span>
+          </div>
+          <div class="card-copy">
+            <h3>PBT /<br><em>1.5MM</em></h3>
+            <p>高含量 PBT 与五面热升华。字符不会磨掉，触感始终干燥、清晰。</p>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--hotswap tilt-card reveal" data-cursor="SWAP">
+          <div class="card-head"><span>06 / FREEDOM</span><span>↗</span></div>
+          <div class="hotswap-visual" aria-hidden="true">
+            <span class="socket-top"><i class="stem stem--v"></i><i class="stem stem--h"></i></span>
+            <span class="socket-hole"></span>
+            <span class="socket-pin socket-pin--a"></span>
+            <span class="socket-pin socket-pin--b"></span>
+          </div>
+          <div class="card-copy">
+            <h3>5-PIN<br><em>HOTSWAP</em></h3>
+            <p>无需焊枪。三秒换一颗轴，让手感跟着心情走。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── BUILDER ───────────────────────────────────────── -->
+    <section class="builder section" id="build">
+      <div class="builder__glow" aria-hidden="true"></div>
+      <div class="section-label reveal">
+        <span>03 / CONFIGURATOR</span>
+        <span>MAKE IT YOURS</span>
+      </div>
+      <span class="section-ghost section-ghost--right section-ghost--light" aria-hidden="true">03</span>
+      <span class="tape-note tape-note--builder" aria-hidden="true"><i>↳</i> CONFIGURE, DON’T SETTLE</span>
+
+      <div class="builder__head">
+        <h2 class="display reveal-split">
+          <span>MAKE IT</span>
+          <span class="serif-line"><em>yours.</em><i class="heading-star heading-star--light" aria-hidden="true">✺</i></span>
+        </h2>
+        <p class="reveal">四种配色，三种手感。选一个开始——每一个组合都只属于你。</p>
+      </div>
+
+      <div class="builder__panel reveal">
+        <div class="builder__controls">
+          <div class="control">
+            <div class="control__head"><span>01 / COLORWAY</span><span id="colorwayName">BONE</span></div>
+            <div class="swatches" role="group" aria-label="选择配色">
+              <button class="swatch is-active" type="button" data-colorway="bone" aria-pressed="true" data-cursor="BONE">
+                <span class="swatch__chip swatch__chip--bone"></span><span class="swatch__name">BONE</span>
+              </button>
+              <button class="swatch" type="button" data-colorway="noir" aria-pressed="false" data-cursor="NOIR">
+                <span class="swatch__chip swatch__chip--noir"></span><span class="swatch__name">NOIR</span>
+              </button>
+              <button class="swatch" type="button" data-colorway="volt" aria-pressed="false" data-cursor="VOLT">
+                <span class="swatch__chip swatch__chip--volt"></span><span class="swatch__name">VOLT</span>
+              </button>
+              <button class="swatch" type="button" data-colorway="chrome" aria-pressed="false" data-cursor="CHROME">
+                <span class="swatch__chip swatch__chip--chrome"></span><span class="swatch__name">CHROME</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__head"><span>02 / SWITCH</span><span id="switchName">LINEAR</span></div>
+            <div class="switch-tabs" role="group" aria-label="选择轴体">
+              <button class="switch-tab is-active" type="button" data-switch="linear" aria-pressed="true">LINEAR</button>
+              <button class="switch-tab" type="button" data-switch="tactile" aria-pressed="false">TACTILE</button>
+              <button class="switch-tab" type="button" data-switch="clicky" aria-pressed="false">CLICKY</button>
+            </div>
+            <p class="switch-desc" id="switchDesc">顺滑、安静、从一而终。适合长时间输入与深夜游戏。</p>
+            <div class="sound-profile" aria-hidden="true">
+              <span>SOUND PROFILE</span>
+              <div class="profile-bars" id="profileBars">
+                <i style="--h:12%"></i><i style="--h:24%"></i><i style="--h:15%"></i><i style="--h:48%"></i><i style="--h:72%"></i><i style="--h:92%"></i><i style="--h:64%"></i><i style="--h:34%"></i><i style="--h:20%"></i><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:28%"></i><i style="--h:14%"></i><i style="--h:22%"></i><i style="--h:10%"></i>
+              </div>
+              <div class="profile-scale"><span>THOCK</span><span>CLACK</span></div>
+            </div>
+          </div>
+
+          <div class="control control--test">
+            <div class="control__head"><span>03 / KEY TEST</span><span>LIVE</span></div>
+            <div class="key-readout">
+              <span class="key-readout__value" id="keyReadout">—</span>
+              <span class="key-readout__hint">点击键盘，或直接敲下你的键盘</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder__stage" id="builderStage" data-colorway="bone">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <span class="stage-mark stage-mark--tl">CONFIG / K-01</span>
+          <span class="stage-mark stage-mark--tr" id="stageCode">BONE / LINEAR</span>
+          <span class="stage-mark stage-mark--bl">↖ CLICK ANY KEY</span>
+          <span class="stage-mark stage-mark--br">VIEW / 3:4</span>
+          <div class="builder-keyboard-wrap" data-tilt data-explode-stage data-cursor="PLAY">
+            <div class="keyboard-shell keyboard-shell--builder" id="builderShell">
+              <div class="keyboard" data-keyboard="builder" aria-label="K-01 配色预览键盘，可点击试听"></div>
+            </div>
+          </div>
+          <div class="stage-hint"><span>SOUND</span><i></i><span>TOUCH</span><i></i><span>YOURS</span></div>
+        </div>
+      </div>
+
+      <div class="builder__foot reveal">
+        <span class="mono">* 所有配色均为限量生产，售完即止。</span>
+        <a class="btn btn--light magnetic" href="#finale" data-nav="RESERVE" data-cursor="RESERVE">
+          <span>锁定这个配置</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── MANIFESTO QUOTE / INTERLUDE ───────────────────── -->
+    <section class="interlude">
+      <div class="interlude__marquee" aria-hidden="true">
+        <div class="interlude__track"><span>TYPE SLOWER</span><i>✳</i><span>FEEL MORE</span><i>✳</i><span>TYPE SLOWER</span><i>✳</i><span>FEEL MORE</span><i>✳</i></div>
+      </div>
+      <span class="interlude-ghost" aria-hidden="true">FEEL</span>
+      <span class="interlude-star" aria-hidden="true">✳</span>
+      <span class="interlude-tape" aria-hidden="true">NO CLACK / JUST THOCK</span>
+      <div class="interlude__body">
+        <span class="interlude__index reveal">INTERLUDE / 003</span>
+        <blockquote class="reveal">
+          <span>“</span>
+          <p>好的键盘不会让你<br>打得更快。它让你<br><em>更想打字。</em></p>
+        </blockquote>
+        <div class="interlude__note reveal">
+          <span>KINETIC DESIGN TEAM</span>
+          <p>SHANGHAI / 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SPECS ─────────────────────────────────────────── -->
+    <section class="specs section" id="specs">
+      <div class="section-label reveal">
+        <span>04 / THE NUMBERS</span>
+        <span>SPECIFICATION</span>
+      </div>
+      <span class="section-ghost section-ghost--right" aria-hidden="true">04</span>
+      <span class="spec-sticker" aria-hidden="true"><span>77</span><i>KEYS</i></span>
+
+      <div class="specs__head">
+        <h2 class="display reveal-split">
+          <span>THE</span>
+          <span class="serif-line"><em>numbers.</em></span>
+        </h2>
+        <a class="spec-download reveal" href="#" data-cursor="PDF">
+          <span>DOWNLOAD SPEC SHEET</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <div class="spec-table">
+        <a class="spec-row reveal" href="#build" data-nav="BUILD" data-cursor="BUILD">
+          <span class="spec-row__index">01</span>
+          <span class="spec-row__label">LAYOUT</span>
+          <strong>75% / 77 KEYS</strong>
+          <span class="spec-row__note">紧凑但不妥协</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+        <a class="spec-row reveal" href="#features" data-nav="FEATURES" data-cursor="FEEL">
+          <span class="spec-row__index">02</span>
+          <span class="spec-row__label">WEIGHT</span>
+          <strong>1.62 <small>KG</small></strong>
+          <span class="spec-row__note">整块 6063 铝合金</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+        <a class="spec-row reveal" href="#features" data-nav="FEATURES" data-cursor="8K">
+          <span class="spec-row__index">03</span>
+          <span class="spec-row__label">POLLING RATE</span>
+          <strong>8,000 <small>HZ</small></strong>
+          <span class="spec-row__note">0.125ms 响应</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+        <a class="spec-row reveal" href="#build" data-nav="BUILD" data-cursor="BUILD">
+          <span class="spec-row__index">04</span>
+          <span class="spec-row__label">CONNECTIVITY</span>
+          <strong>TRI-MODE</strong>
+          <span class="spec-row__note">2.4G / BT 5.3 / USB-C</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+        <a class="spec-row reveal" href="#features" data-nav="FEATURES" data-cursor="SOUND">
+          <span class="spec-row__index">05</span>
+          <span class="spec-row__label">BATTERY</span>
+          <strong>4,000 <small>MAH</small></strong>
+          <span class="spec-row__note">约 240 小时续航</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+        <a class="spec-row reveal" href="#object" data-nav="OBJECT" data-cursor="READ">
+          <span class="spec-row__index">06</span>
+          <span class="spec-row__label">MOUNT</span>
+          <strong>GASKET</strong>
+          <span class="spec-row__note">7 层消音结构</span>
+          <span class="spec-row__arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── FINALE ────────────────────────────────────────── -->
+    <section class="finale" id="finale">
+      <div class="finale__glow" aria-hidden="true"></div>
+      <div class="finale__top">
+        <span class="mono reveal">05 / OWN THE FEELING</span>
+        <span class="mono reveal">DROP 004 — 12.12.2026 / 20:00 CST</span>
+      </div>
+      <span class="finale__ghost" aria-hidden="true">05</span>
+      <span class="finale-tape" aria-hidden="true"><i>✳</i> DROP 004 / 1,000 ONLY</span>
+      <div class="finale-key finale-key--one" aria-hidden="true"><span>↵</span><small>ENTER / FEEL</small></div>
+      <div class="finale-key finale-key--two" aria-hidden="true"><span>✦</span><small>K-01</small></div>
+
+      <h2 class="finale__title">
+        <span class="title-line"><span class="title-line__inner">DON’T JUST</span></span>
+        <span class="title-line"><span class="title-line__inner"><em>type.</em></span></span>
+        <span class="title-line"><span class="title-line__inner">FEEL IT<span class="title-dot">.</span></span></span>
+      </h2>
+
+      <div class="finale__grid">
+        <div class="finale__copy reveal">
+          <p>1,000 块 K-01，2026 年 12 月 12 日 20:00 开放预订。<br>留下你的邮箱，提前 24 小时进入。</p>
+          <form class="signup" id="signup" novalidate>
+            <label class="sr-only" for="email">邮箱地址</label>
+            <input id="email" name="email" type="email" placeholder="YOUR@EMAIL.COM" autocomplete="email" required>
+            <button type="submit" class="signup__btn" data-cursor="SEND">NOTIFY ME <span>↗</span></button>
+            <p class="signup__msg" id="signupMsg" role="status"></p>
+          </form>
+        </div>
+
+        <a class="reserve-orb magnetic" href="#build" data-nav="BUILD" data-cursor="BUILD">
+          <span class="reserve-orb__ring" aria-hidden="true"></span>
+          <span class="reserve-orb__text">RESERVE<br>K-01</span>
+          <span class="reserve-orb__arrow">↗</span>
+        </a>
+
+        <div class="finale__meta reveal">
+          <div><span>PRICE</span><strong>¥2,899</strong></div>
+          <div><span>SHIPPING</span><strong>DEC / 2026</strong></div>
+          <div><span>EDITION</span><strong>1,000 PCS</strong></div>
+        </div>
+      </div>
+
+      <div class="finale__ticker" aria-hidden="true">
+        <div class="finale__ticker-track">
+          <span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i>
+          <span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i><span>RESERVE NOW</span><i>✺</i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="brand brand--footer" href="#top" data-nav="TOP">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28"><path d="M5 3h6v9l8-9h7l-9.5 11L26 25h-7.5L11 15v10H5z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__word">KINETIC<sup>®</sup></span>
+      </a>
+      <div class="footer__clock">
+        <span>SHANGHAI, CN</span>
+        <strong id="clock">00:00:00</strong>
+      </div>
+      <div class="footer__links">
+        <a href="#">INSTAGRAM ↗</a>
+        <a href="#">ARE.na ↗</a>
+        <a href="#">SUPPORT ↗</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 KINETIC LABS. ALL RIGHTS RESERVED.</span>
+      <span>SOUND / TOUCH / REPEAT</span>
+      <button class="to-top" id="toTop" type="button" data-cursor="TOP">BACK TO TOP ↑</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
